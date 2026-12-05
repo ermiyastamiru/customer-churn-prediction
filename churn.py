@@ -23,7 +23,9 @@ def load(path, target):
     df = df.drop(columns=[c for c in df.columns if c.lower() in {"customerid", "id"}])
     if "TotalCharges" in df:
         df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
-    y = df.pop(target).map({"Yes": 1, "No": 0}).fillna(df.get(target, 0)).astype(int)
+    y = df.pop(target)
+    y = y.str.strip().map({"Yes": 1, "No": 0}) if y.dtype == object else y
+    y = y.astype(int)
     return df, y
 
 
